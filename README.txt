@@ -1,4 +1,4 @@
-﻿Magic Archery 简体中文补丁 v1.0.1
+﻿Magic Archery 简体中文补丁 v1.0.2
 Windows · Steam Build 16673737
 
 退出游戏，将整个 ZIP 解压到任意文件夹，双击 Install.cmd。
@@ -15,7 +15,7 @@ Magic Archery.exe 的文件夹。看到 Install OK 后从 Steam 正常启动。
 本补丁由 AI（Astra 6.3）汉化。
 https://github.com/skeyep/Magic-Archery-CHS/releases/latest
 
-Magic Archery Simplified Chinese Patch v1.0.1
+Magic Archery Simplified Chinese Patch v1.0.2
 Windows · Steam Build 16673737
 
 Close the game, extract the entire ZIP and run Install.cmd.
@@ -28,6 +28,6 @@ The patch leaves saves untouched and stops on unrecognized game files.
 Do not use the in-game reset button to uninstall the translation.
 
 AI translation by Astra 6.3.
-Font: Fusion Pixel Font 10px, simplified Chinese subset (ArcheryCHSPixel).
+Font: Fusion Pixel Font 12px, simplified Chinese subset (ArcheryCHSPixel).
 https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10
 See patch/OFL.txt and patch/LICENSES.

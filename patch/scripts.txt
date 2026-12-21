@@ -21,14 +21,16 @@ Next skill:\n%s|下一项技能\n%s
 All skills unlocked|已解锁全部技能
 Your current quest is also giving you [color=%s]%s[/color] experience for this skill.|当前任务还会为该技能提供 [color=%s]%s[/color] 点经验。
 +%s exp|+%s 经验
-This villager has taken up the bow. Help them master it!|这位村民刚拿起弓，帮他练好箭术吧！
-Craft a target to shoot. When broken, targets give experience.|先做个箭靶练练手。击破箭靶就能获得经验。
-A skill has gained experience! Check it out here.|有技能获得了经验！点这里看看吧。
-You have unlocked quests! You will automatically perform a quest repeatedly for gold.|已解锁任务！你会自动反复执行选中的任务，赚取金币。
-Select a skill's radio button to focus leveling it up.|点选技能旁的圆钮，集中训练这项技能。
-You have unlocked upgrades! Buy them using gold.|已解锁升级！花金币就能购买升级项目。
-You have discovered magic - check it out!|你发现了魔法，快去看看！
+This villager has taken up the bow. Help them master it!|这位村民刚拿起弓，\n帮他练好箭术吧！
+Craft a target to shoot. When broken, targets give experience.|先做个箭靶练练手。\n击破箭靶就能获得经验。
+A skill has gained experience! Check it out here.|有技能获得了经验！\n点这里看看吧。
+You have unlocked quests! You will automatically perform a quest repeatedly for gold.|已解锁任务！选定任务后，\n你会自动反复执行，赚取金币。
+Select a skill's radio button to focus leveling it up.|点选技能旁的圆钮，\n集中训练这项技能。
+You have unlocked upgrades! Buy them using gold.|已解锁升级！\n花金币就能购买升级项目。
+You have discovered magic - check it out!|你发现了魔法，\n快去看看！
 "Buy"|"购买"
 "Maxed"|"已满级"
 "Bought"|"已购买"
 "Unlocked"|"已解锁"
+Color("847f7f")|Color("c3bdb4")
+global_position = tutorial_positions.get_child(i).global_position|global_position = tutorial_positions.get_child(i).global_position - (Vector2(68, 0) if i == 2 else (Vector2(42, 0) if i == 4 else Vector2.ZERO))

@@ -256,10 +256,16 @@ func _enter_tree():
 func zh_control(c):
     if c is TextureRect and c.texture and c.texture.resource_path == "res://art/game_title.png":
         c.texture = zh_title()
+    if c is PanelContainer and c.get_parent().name in [&"CreditsPanel", &"PromoPanel", &"SavePanel", &"OptionsPanel", &"SoundPanel"]:
+        var backing = StyleBoxFlat.new()
+        backing.bg_color = Color("0c141d")
+        backing.border_color = Color("ad7954")
+        backing.set_border_width_all(1)
+        c.add_theme_stylebox_override("panel",backing)
     if c is PopupMenu:
         var popup_theme = Theme.new()
         popup_theme.set_font("font","PopupMenu",zh_font)
-        popup_theme.set_font_size("font_size","PopupMenu",10)
+        popup_theme.set_font_size("font_size","PopupMenu",12)
         c.theme = popup_theme
     if c is Control and c.tooltip_text in ZH:
         c.tooltip_text = ZH[c.tooltip_text]
@@ -274,6 +280,16 @@ func zh_control(c):
         paper.set_content_margin_all(3)
         c.add_theme_stylebox_override("normal",paper)
         c.add_theme_color_override("font_color",Color("fff1cc"))
+    if c.name == &"TutorialLabel":
+        var inset = StyleBoxEmpty.new()
+        inset.content_margin_right = 26
+        c.add_theme_stylebox_override("normal",inset)
+        c.custom_minimum_size = Vector2(224,36)
+        c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    if c.name == &"UpgradeDescriptionLabel" or c.name == &"DescriptionLabel":
+        c.custom_minimum_size.x = 174
+    if c.name == &"JobDescriptionLabel":
+        c.custom_minimum_size = Vector2(210,136)
     if c is OptionButton:
         for i in c.item_count:
             var title = c.get_item_text(i)
@@ -284,11 +300,11 @@ func zh_control(c):
         for k in ["Background artwork created by","Music from Ultimate Game Music Collection","m5x7 font","Special thanks the Godot game engine, and Aseprite!"]:
             c.text = c.text.replace(k,ZH[k])
         c.text = c.text.strip_edges()+"\n\n简体中文汉化  Skeyep_目目 · Astra 6.3\nhttps://github.com/skeyep/Magic-Archery-CHS"
-        c.text = c.text.replace("\n\n特别感谢","\n特别感谢").replace("\n\nm5x7","\nm5x7")
+        c.text = c.text.replace("\n\n","\n")
     var key = "normal_font" if c is RichTextLabel else "font"
     var sz = c.get_theme_font_size(key+"_size")
     c.add_theme_font_override(key,zh_font)
-    c.add_theme_font_size_override(key+"_size",30 if sz >= 60 else (20 if sz >= 32 else 10))
+    c.add_theme_font_size_override(key+"_size",36 if sz >= 60 else (24 if sz >= 32 else 12))
 
 # Original 432 x 48 pixel-art wordmark, drawn in the title slot.
 func zh_title():
