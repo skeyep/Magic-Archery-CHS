@@ -151,7 +151,7 @@ const ZH = {
     "Toggle Fullscreen": "切换全屏",
     "Save and Quit": "保存并退出",
     "Credits": "制作人员",
-    "I am developing a new game!": "我正在开发一款新游戏！",
+    "I am developing a new game!": "我在做新游戏！",
     "Steam Page": "Steam 商店页",
     "Background artwork created by": "背景美术",
     "Music from Ultimate Game Music Collection": "配乐选自 Ultimate Game Music Collection",
@@ -233,11 +233,15 @@ const ZH_FILES = [
     "res://data/upgrades/wooden_targets.tres"
 ]
 
-var zh_font = SystemFont.new()
+var zh_font = FontFile.new()
 var zh_refs = []
 
 func _enter_tree():
-    zh_font.font_names = PackedStringArray(["Microsoft YaHei UI", "Microsoft YaHei", "SimHei"])
+    zh_font.data = Marshalls.base64_to_raw("__CHS_FONT__")
+    zh_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+    zh_font.hinting = TextServer.HINTING_NONE
+    zh_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+    zh_font.oversampling = 1.0
     for path in ZH_FILES:
         var obj = load(path)
         zh_refs.append(obj)
@@ -250,10 +254,26 @@ func _enter_tree():
     get_tree().node_added.connect(zh_control)
 
 func zh_control(c):
-    if c is FileDialog:
-        return
+    if c is TextureRect and c.texture and c.texture.resource_path == "res://art/game_title.png":
+        c.texture = zh_title()
+    if c is PopupMenu:
+        var popup_theme = Theme.new()
+        popup_theme.set_font("font","PopupMenu",zh_font)
+        popup_theme.set_font_size("font_size","PopupMenu",10)
+        c.theme = popup_theme
+    if c is Control and c.tooltip_text in ZH:
+        c.tooltip_text = ZH[c.tooltip_text]
+
     if not (c is Label or c is Button or c is RichTextLabel):
         return
+    if c.theme_type_variation == &"TooltipLabel":
+        var paper = StyleBoxFlat.new()
+        paper.bg_color = Color("101b22")
+        paper.border_color = Color("b98054")
+        paper.set_border_width_all(0)
+        paper.set_content_margin_all(3)
+        c.add_theme_stylebox_override("normal",paper)
+        c.add_theme_color_override("font_color",Color("fff1cc"))
     if c is OptionButton:
         for i in c.item_count:
             var title = c.get_item_text(i)
@@ -263,9 +283,61 @@ func zh_control(c):
     elif c.text.contains("Background artwork"):
         for k in ["Background artwork created by","Music from Ultimate Game Music Collection","m5x7 font","Special thanks the Godot game engine, and Aseprite!"]:
             c.text = c.text.replace(k,ZH[k])
+        c.text = c.text.strip_edges()+"\n\n简体中文汉化  Skeyep_目目 · Astra 6.3\nhttps://github.com/skeyep/Magic-Archery-CHS"
+        c.text = c.text.replace("\n\n特别感谢","\n特别感谢").replace("\n\nm5x7","\nm5x7")
     var key = "normal_font" if c is RichTextLabel else "font"
     var sz = c.get_theme_font_size(key+"_size")
     c.add_theme_font_override(key,zh_font)
-    c.add_theme_font_size_override(key+"_size",maxi(10,roundi(sz*0.55)))
+    c.add_theme_font_size_override(key+"_size",30 if sz >= 60 else (20 if sz >= 32 else 10))
 
+# Original 432 x 48 pixel-art wordmark, drawn in the title slot.
+func zh_title():
+    var grid = [
+        "........##....... ...#.......##.... .....##.......##. ....##.....##....",
+        ".################ .##.#......##.... ....##........##. ...##.....##.....",
+        ".##...#.....#.... ..##....########. ..#######.....##. ..#######.#######",
+        ".##.#####.######. ...#....########. ..##...##.....##. .##..##..##..##..",
+        ".##..###...###... ...........##.... ..#######.####### ##....#.##....#..",
+        ".##.#.#.#.#.#.#.. ##.........##.... ..##...##.####### .................",
+        ".###..#..#..#..#. .##........##.... ..#######.....##. ....##.....##....",
+        ".##.....##....... ..##..########### ..##...##.##..##. .....##...##.....",
+        ".##.###########.. ......########### ..##...##..##.##. #################",
+        ".##.##...#...##.. ....#.....##..... .########...#.##. #################",
+        ".##.###########.. ...##.....##..... ##########....##. .................",
+        ".##.##...#...##.. ...##....##...... ......###.....##. .#######..##..##.",
+        ".##.###########.. ..##.....##..##.. .....####.....##. .##...##..##..##.",
+        ".##....##.#...#.. ..##....##....##. ....##.##.....##. .#######..##..##.",
+        ".##...##..#.##.#. .##....##.....##. ..###..##.....##. .##...##..##..##.",
+        "##..###...#....#. .##...########### ###....##.....##. .#######..##..##.",
+        "##.##.....####### ##...#########.## #....####..#####. .##...##......##.",
+        "#..........#####. #...............# .....###....###.. .##.####....####."
+    ]
+    var mask = {}
+    for y in grid.size():
+        for i in 4:
+            for x in 17:
+                if grid[y][i*18+x] == "#":
+                    mask[Vector2i(66+i*22+x,2+y)] = true
 
+    for side in 2:
+        for x in range(18,60):
+            for y in range(-5,6):
+                if y == 0 or (x < 32 and absi(y) <= 3 and (x + absi(y)) % 5 < 3) or (x >= 51 and absi(y) <= (59-x)*0.6 and x >= 51+abs(y)*0.4):
+                    mask[Vector2i(x if side == 0 else 215-x,11+y)] = true
+        for star in [Vector2i(44,5),Vector2i(37,17)]:
+            for delta in range(-2,3):
+                var sx = star.x if side == 0 else 215-star.x
+                mask[Vector2i(sx,star.y+delta)] = true
+                if abs(delta)<2: mask[Vector2i(sx+delta,star.y)] = true
+    var art = Image.create(432,48,false,Image.FORMAT_RGBA8)
+    for pass_id in 2:
+        for p in mask:
+            var at = Vector2i(p.x*2,p.y*2)
+            if pass_id == 0:
+                art.fill_rect(Rect2i(at-Vector2i(2,2),Vector2i(6,8)),Color("402a08"))
+            else:
+                var h = p.y + (p.x%6)*0.38
+                var shade = "fff4b8" if h < 7 else ("ffe679" if h < 12 else ("e3b530" if h < 16 else "d88808"))
+                if not mask.has(p+Vector2i.UP) and h<14: shade = "fff7c9"
+                art.fill_rect(Rect2i(at,Vector2i(2,2)),Color(shade))
+    return ImageTexture.create_from_image(art)

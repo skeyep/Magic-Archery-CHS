@@ -28,7 +28,7 @@ $utf=[Text.Encoding]::UTF8
 $dir=$PSScriptRoot
 function Build-Pack($file){
  $rules=Get-Content -LiteralPath "$dir/scripts.txt" -Encoding UTF8
-$gd=Get-Content -LiteralPath "$dir/zh.gd" -Encoding UTF8 -Raw
+$gd=(Get-Content -LiteralPath "$dir/zh.gd" -Encoding UTF8 -Raw).Replace("__CHS_FONT__",[Convert]::ToBase64String([IO.File]::ReadAllBytes("$dir/pixel.ttf")))
  $stream=[IO.MemoryStream]::new()
  $data=[IO.File]::ReadAllBytes($file)
  if($data.Length -ne 9914208){throw 'Unsupported game version or modified pack.'}
@@ -84,7 +84,8 @@ if($Mode -eq 'Check'){
  if($current -eq $original){Write-Host 'Original game'}else{Write-Host 'Chinese patch installed. Backup OK.'}
  return
 }
-if(Get-Process -Name 'Magic Archery' -ErrorAction SilentlyContinue){throw 'Exit Magic Archery first.'}
+$exe=[IO.Path]::GetFullPath((Join-Path $Root 'Magic Archery.exe'))
+if(Get-Process -Name 'Magic Archery' -ErrorAction SilentlyContinue | Where-Object { !$_.Path -or $_.Path -eq $exe }){throw 'Exit Magic Archery first.'}
 $temp="$target.$([guid]::NewGuid()).tmp"
 try{
  if($Mode -eq 'Restore'){
@@ -118,4 +119,3 @@ try{
 } finally {
  if(Test-Path -LiteralPath $temp){[IO.File]::Delete($temp)}
 }
-
