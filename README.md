@@ -1,0 +1,17 @@
+# Magic Archery 简体中文补丁
+
+[下载 Windows 简中补丁](https://github.com/skeyep/Magic-Archery-CHS/releases/latest/download/Magic-Archery-CHS.zip) · [版本记录](https://github.com/skeyep/Magic-Archery-CHS/releases)
+
+适用于 [Steam 版 Magic Archery](https://store.steampowered.com/app/2905170/) Build 16673737。汉化内容包括教程、技能、任务、升级、魔法、设置和结局。使用 Windows 系统中文字体，建议安装微软雅黑。
+
+## 安装与升级
+
+退出游戏，完整解压压缩包，双击 `Install.cmd`。安装器会自动查找 Steam 游戏目录。如果弹出选择框，选中含有 `Magic Archery.exe` 的文件夹。看到 `Install OK` 后，从 Steam 启动游戏。
+
+升级时直接运行新版安装器。安装器在本机修改游戏资源包，遇到不匹配的版本或其他修改会停止。补丁不修改存档。
+
+## 检查与还原
+
+退出游戏后运行 `patch\Check.cmd` 查看状态，或运行 `patch\Restore.cmd` 恢复英文。请保留游戏目录中的 `Magic Archery.pck.original` 和 `Magic Archery.pck.chs`。游戏里的“清空进度”会重置存档。
+
+本补丁由 AI（Astra 6.3）汉化。

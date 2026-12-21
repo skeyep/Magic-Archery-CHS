@@ -1,0 +1,34 @@
+You became the greatest archer\nin %02d:%02d:%02d|你成为了最伟大的弓箭手！\n用时 %02d:%02d:%02d
+Damage %s/min|每分钟伤害 %s
+Next quest skill requirements:|下一项任务所需技能
+%s Lv. %s|%s %s 级
+All jobs unlocked|已解锁全部任务
+Can you become the greatest archer?|你能成为最伟大的弓箭手吗？
+Skill Requirements:|技能要求
+Already Unlocked|已解锁
+Cost: %s %s|消耗：%s %s
+Lv. %s|%s 级
+Lv. MAX|已满级
+Reward every time you complete the quest: |每次完成任务可得：
+Reward: |奖励：
+Gain [color=%s]%s[/color] %s exp.|获得 [color=%s]%s[/color] 点%s经验
+Upskill:|任务进阶
+Requires |需要
+Hard Reset|清空进度
+Confirm|确认清空
+Lv: %s|%s 级
+Next skill:\n%s|下一项技能\n%s
+All skills unlocked|已解锁全部技能
+Your current quest is also giving you [color=%s]%s[/color] experience for this skill.|当前任务还会为该技能提供 [color=%s]%s[/color] 点经验。
++%s exp|+%s 经验
+This villager has taken up the bow. Help them master it!|这位村民刚拿起弓，帮他练好箭术吧！
+Craft a target to shoot. When broken, targets give experience.|先做个箭靶练练手。击破箭靶就能获得经验。
+A skill has gained experience! Check it out here.|有技能获得了经验！点这里看看吧。
+You have unlocked quests! You will automatically perform a quest repeatedly for gold.|已解锁任务！你会自动反复执行选中的任务，赚取金币。
+Select a skill's radio button to focus leveling it up.|点选技能旁的圆钮，集中训练这项技能。
+You have unlocked upgrades! Buy them using gold.|已解锁升级！花金币就能购买升级项目。
+You have discovered magic - check it out!|你发现了魔法，快去看看！
+"Buy"|"购买"
+"Maxed"|"已满级"
+"Bought"|"已购买"
+"Unlocked"|"已解锁"
